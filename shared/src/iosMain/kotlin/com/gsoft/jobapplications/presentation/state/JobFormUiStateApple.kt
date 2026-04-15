@@ -1,0 +1,20 @@
+package com.gsoft.jobapplications.presentation.state
+
+fun createEmptyJobFormUiState(): JobFormUiState = JobFormUiState()
+
+fun JobFormUiState.withCompany(value: String) = copy(company = value)
+fun JobFormUiState.withPayment(value: String) = copy(payment = value)
+fun JobFormUiState.withContractType(value: String) = copy(contractType = value)
+fun JobFormUiState.withDuration(value: String) = copy(duration = value)
+fun JobFormUiState.withRecruiter(value: String) = copy(recruiter = value)
+fun JobFormUiState.withPto(value: String) = copy(pto = value)
+fun JobFormUiState.withHolidays(value: String) = copy(holidays = value)
+fun JobFormUiState.withLastContactDate(value: String) = copy(lastContactDate = value)
+fun JobFormUiState.withInitialContactDate(value: String) = copy(initialContactDate = value)
+fun JobFormUiState.withStaffAugmentation(value: Boolean) = copy(isStaffAugmentation = value)
+fun JobFormUiState.withScreeningDone(value: Boolean) = copy(wasScreeningDone = value)
+fun JobFormUiState.withTechnicalDone(value: Boolean) = copy(wasTechnicalDone = value)
+fun JobFormUiState.withFitDone(value: Boolean) = copy(wasFitDone = value)
+fun JobFormUiState.withOfferMade(value: Boolean) = copy(isOfferMade = value)
+fun JobFormUiState.withPriority(value: Boolean) = copy(isPriority = value)
+fun JobFormUiState.withActive(value: Boolean) = copy(isActive = value)

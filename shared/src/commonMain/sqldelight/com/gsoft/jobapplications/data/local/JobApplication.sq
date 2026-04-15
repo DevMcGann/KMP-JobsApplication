@@ -1,0 +1,36 @@
+CREATE TABLE JobApplicationEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    company TEXT NOT NULL,
+    is_staff_augmentation INTEGER NOT NULL DEFAULT 0,
+    payment TEXT NOT NULL DEFAULT '',
+    contract_type TEXT NOT NULL DEFAULT '',
+    duration TEXT NOT NULL DEFAULT '',
+    recruiter TEXT NOT NULL DEFAULT '',
+    was_screening_done INTEGER NOT NULL DEFAULT 0,
+    was_technical_done INTEGER NOT NULL DEFAULT 0,
+    was_fit_done INTEGER NOT NULL DEFAULT 0,
+    is_offer_made INTEGER NOT NULL DEFAULT 0,
+    last_contact_date TEXT NOT NULL DEFAULT '',
+    initial_contact_date TEXT NOT NULL DEFAULT '',
+    pto TEXT NOT NULL DEFAULT '',
+    holidays TEXT NOT NULL DEFAULT '',
+    is_priority INTEGER NOT NULL DEFAULT 0,
+    is_active INTEGER NOT NULL DEFAULT 1
+);
+
+selectAll:
+SELECT * FROM JobApplicationEntity ORDER BY is_priority DESC, company ASC;
+
+selectById:
+SELECT * FROM JobApplicationEntity WHERE id = ?;
+
+insertApplication:
+INSERT OR REPLACE INTO JobApplicationEntity(
+    id, company, is_staff_augmentation, payment, contract_type,
+    duration, recruiter, was_screening_done, was_technical_done,
+    was_fit_done, is_offer_made, last_contact_date, initial_contact_date,
+    pto, holidays, is_priority, is_active
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM JobApplicationEntity WHERE id = ?;
